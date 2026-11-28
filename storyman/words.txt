@@ -1,0 +1,1234 @@
+# Storyman's topics: the words and titles hidden on the board.
+#
+#   section NAME   a heading on the topics page, over the topics after it
+#   topic NAME     a topic; its words follow, one a line
+#
+# Words are read as capitals. Letters are guessed; anything else (spaces,
+# apostrophes, hyphens, stops, commas, ?, !) is shown from the start.
+# Only plain ASCII is allowed. Blank lines and lines starting with # are
+# skipped.
+
+section Animals
+
+topic Animals
+Aardvark
+Alligator
+Antelope
+Armadillo
+Badger
+Beaver
+Buffalo
+Camel
+Chameleon
+Cheetah
+Chimpanzee
+Chinchilla
+Crocodile
+Elephant
+Ferret
+Giraffe
+Gorilla
+Hedgehog
+Hippopotamus
+Hyena
+Jaguar
+Kangaroo
+Koala
+Leopard
+Llama
+Meerkat
+Mongoose
+Moose
+Orangutan
+Otter
+Panda
+Porcupine
+Raccoon
+Reindeer
+Rhinoceros
+Skunk
+Squirrel
+Tiger
+Walrus
+Warthog
+Weasel
+Wolverine
+Zebra
+
+topic Birds
+Albatross
+Blackbird
+Bluebird
+Budgerigar
+Bullfinch
+Buzzard
+Canary
+Cardinal
+Chaffinch
+Cockatoo
+Condor
+Cormorant
+Cuckoo
+Flamingo
+Goldfinch
+Heron
+Hummingbird
+Kingfisher
+Kookaburra
+Magpie
+Mockingbird
+Nightingale
+Ostrich
+Parrot
+Peacock
+Pelican
+Penguin
+Pheasant
+Puffin
+Robin
+Sandpiper
+Skylark
+Sparrow
+Starling
+Swallow
+Toucan
+Vulture
+Woodpecker
+Wren
+
+topic Dinosaurs
+Allosaurus
+Ankylosaurus
+Apatosaurus
+Archaeopteryx
+Brachiosaurus
+Brontosaurus
+Compsognathus
+Deinonychus
+Dilophosaurus
+Diplodocus
+Gallimimus
+Iguanodon
+Maiasaura
+Megalosaurus
+Oviraptor
+Pachycephalosaurus
+Parasaurolophus
+Plateosaurus
+Protoceratops
+Pteranodon
+Spinosaurus
+Stegosaurus
+Triceratops
+Tyrannosaurus Rex
+Velociraptor
+
+topic Sea Life
+Anemone
+Angelfish
+Barracuda
+Blue Whale
+Clownfish
+Cod
+Coral
+Crab
+Cuttlefish
+Dolphin
+Eel
+Hammerhead Shark
+Herring
+Jellyfish
+Killer Whale
+Lobster
+Manatee
+Manta Ray
+Marlin
+Narwhal
+Octopus
+Oyster
+Plankton
+Porpoise
+Pufferfish
+Sea Horse
+Sea Lion
+Sea Urchin
+Seal
+Shrimp
+Squid
+Starfish
+Stingray
+Swordfish
+Tuna
+Turtle
+
+section Film
+
+topic Classic Films
+All About Eve
+Ben-Hur
+Bringing Up Baby
+Casablanca
+Citizen Kane
+Double Indemnity
+Dr. Strangelove
+Duck Soup
+Gone with the Wind
+High Noon
+It Happened One Night
+It's a Wonderful Life
+King Kong
+Lawrence of Arabia
+Metropolis
+Modern Times
+Mr. Smith Goes to Washington
+North by Northwest
+On the Waterfront
+Psycho
+Rebecca
+Roman Holiday
+Singin' in the Rain
+Some Like It Hot
+Sunset Boulevard
+The Apartment
+The General
+The Great Escape
+The Maltese Falcon
+The Philadelphia Story
+The Searchers
+The Third Man
+The Wizard of Oz
+Vertigo
+West Side Story
+
+topic Films of the 00's
+A Beautiful Mind
+Amelie
+Avatar
+Batman Begins
+Brokeback Mountain
+Casino Royale
+Chicago
+Finding Nemo
+Gladiator
+Gran Torino
+Inglourious Basterds
+Juno
+Kill Bill
+Little Miss Sunshine
+Memento
+Million Dollar Baby
+Mamma Mia!
+Moulin Rouge!
+No Country for Old Men
+Ocean's Eleven
+Pan's Labyrinth
+Pirates of the Caribbean
+Ratatouille
+Shrek
+Slumdog Millionaire
+Spirited Away
+The Bourne Identity
+The Dark Knight
+The Departed
+The Incredibles
+The Pianist
+The Queen
+There Will Be Blood
+Up
+WALL-E
+
+topic Star Wars
+Admiral Ackbar
+Alderaan
+Anakin Skywalker
+Boba Fett
+Bespin
+Chewbacca
+Cloud City
+Count Dooku
+Darth Maul
+Darth Vader
+Death Star
+Dagobah
+Emperor Palpatine
+Endor
+Ewok
+Han Solo
+Hoth
+Jabba the Hutt
+Jango Fett
+Jedi Knight
+Lando Calrissian
+Lightsaber
+Luke Skywalker
+Mace Windu
+Millennium Falcon
+Naboo
+Obi-Wan Kenobi
+Padme Amidala
+Princess Leia
+Qui-Gon Jinn
+Stormtrooper
+Tatooine
+The Force
+Wookiee
+X-Wing
+Yoda
+
+section Food
+
+topic Food
+Avocado
+Bagel
+Baguette
+Burrito
+Casserole
+Cheesecake
+Chocolate
+Croissant
+Doughnut
+Dumpling
+Enchilada
+Hamburger
+Hot Dog
+Lasagne
+Macaroni
+Meatball
+Muffin
+Omelette
+Pancake
+Pasta
+Pizza
+Popcorn
+Porridge
+Pretzel
+Ravioli
+Risotto
+Sandwich
+Sausage
+Shepherd's Pie
+Spaghetti
+Strudel
+Sushi
+Taco
+Toast
+Waffle
+
+topic Fruits
+Apple
+Apricot
+Banana
+Blackberry
+Blackcurrant
+Blueberry
+Cantaloupe
+Cherry
+Clementine
+Coconut
+Cranberry
+Damson
+Elderberry
+Fig
+Gooseberry
+Grape
+Grapefruit
+Guava
+Kiwi
+Kumquat
+Lemon
+Lime
+Lychee
+Mango
+Nectarine
+Orange
+Papaya
+Passion Fruit
+Peach
+Pear
+Persimmon
+Pineapple
+Plum
+Pomegranate
+Quince
+Raspberry
+Rhubarb
+Strawberry
+Tangerine
+Watermelon
+
+section Geography
+
+topic Capital Cities
+Amsterdam
+Athens
+Bangkok
+Beijing
+Berlin
+Brussels
+Budapest
+Buenos Aires
+Cairo
+Canberra
+Copenhagen
+Dublin
+Edinburgh
+Helsinki
+Jakarta
+Kathmandu
+Lisbon
+London
+Madrid
+Mexico City
+Moscow
+Nairobi
+New Delhi
+Oslo
+Ottawa
+Paris
+Prague
+Reykjavik
+Rome
+Santiago
+Seoul
+Stockholm
+Tokyo
+Vienna
+Warsaw
+Washington
+Wellington
+
+topic Countries in Africa
+Algeria
+Angola
+Botswana
+Burkina Faso
+Burundi
+Cameroon
+Chad
+Djibouti
+Egypt
+Eritrea
+Ethiopia
+Gabon
+Gambia
+Ghana
+Guinea
+Ivory Coast
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Morocco
+Mozambique
+Namibia
+Niger
+Nigeria
+Rwanda
+Senegal
+Sierra Leone
+Somalia
+South Africa
+Sudan
+Tanzania
+Togo
+Tunisia
+Uganda
+Zambia
+Zimbabwe
+
+topic Countries Of The World
+Afghanistan
+Argentina
+Australia
+Austria
+Bangladesh
+Belgium
+Bolivia
+Brazil
+Bulgaria
+Cambodia
+Canada
+Colombia
+Croatia
+Cuba
+Denmark
+Ecuador
+Finland
+France
+Germany
+Greece
+Iceland
+India
+Indonesia
+Ireland
+Italy
+Jamaica
+Japan
+Luxembourg
+Malaysia
+Mongolia
+Nepal
+Netherlands
+New Zealand
+Norway
+Pakistan
+Paraguay
+Peru
+Philippines
+Poland
+Portugal
+Romania
+Russia
+Saudi Arabia
+Singapore
+Spain
+Sweden
+Switzerland
+Thailand
+Turkey
+Ukraine
+United Kingdom
+Uruguay
+Venezuela
+Vietnam
+
+topic States of the USA
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+Florida
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+
+topic Weather
+Avalanche
+Blizzard
+Breeze
+Cloudburst
+Cumulus
+Cyclone
+Downpour
+Drizzle
+Drought
+Fog
+Frost
+Gale
+Hail
+Heatwave
+Humidity
+Hurricane
+Lightning
+Mist
+Monsoon
+Rainbow
+Sleet
+Snowflake
+Squall
+Sunshine
+Thunder
+Tornado
+Typhoon
+Whirlwind
+
+section History
+
+topic Greek Mythology
+Achilles
+Aphrodite
+Apollo
+Ares
+Artemis
+Athena
+Atlas
+Cerberus
+Cronus
+Cyclops
+Demeter
+Dionysus
+Hades
+Helen of Troy
+Hephaestus
+Hera
+Hercules
+Hermes
+Icarus
+Jason
+Medusa
+Minotaur
+Mount Olympus
+Narcissus
+Odysseus
+Orpheus
+Pandora
+Pegasus
+Perseus
+Persephone
+Poseidon
+Prometheus
+Theseus
+Trojan Horse
+Zeus
+
+topic Presidents of the USA
+George Washington
+John Adams
+Thomas Jefferson
+James Madison
+James Monroe
+John Quincy Adams
+Andrew Jackson
+Martin Van Buren
+William Henry Harrison
+John Tyler
+James K. Polk
+Zachary Taylor
+Millard Fillmore
+Franklin Pierce
+James Buchanan
+Abraham Lincoln
+Andrew Johnson
+Ulysses S. Grant
+Rutherford B. Hayes
+James Garfield
+Chester A. Arthur
+Grover Cleveland
+Benjamin Harrison
+William McKinley
+Theodore Roosevelt
+William Howard Taft
+Woodrow Wilson
+Warren G. Harding
+Calvin Coolidge
+Herbert Hoover
+Franklin D. Roosevelt
+Harry S. Truman
+Dwight D. Eisenhower
+John F. Kennedy
+Lyndon B. Johnson
+Richard Nixon
+Gerald Ford
+Jimmy Carter
+Ronald Reagan
+George H. W. Bush
+Bill Clinton
+George W. Bush
+Barack Obama
+
+section Literature
+
+topic Books of the 00's
+Atonement
+Cloud Atlas
+Life of Pi
+Middlesex
+Never Let Me Go
+Wolf Hall
+The Road
+The Kite Runner
+The Lovely Bones
+The Da Vinci Code
+The Book Thief
+The Time Traveler's Wife
+The Corrections
+The Curious Incident of the Dog in the Night-Time
+The Secret Life of Bees
+The Girl with the Dragon Tattoo
+The Hunger Games
+The Help
+Twilight
+Eragon
+Coraline
+Gilead
+Fingersmith
+White Teeth
+Water for Elephants
+Kafka on the Shore
+Snow
+The Amazing Adventures of Kavalier and Clay
+The Brief Wondrous Life of Oscar Wao
+The Inheritance of Loss
+Brick Lane
+Small Island
+Half of a Yellow Sun
+Everything Is Illuminated
+Eat, Pray, Love
+
+topic Classic Novels
+Anna Karenina
+Bleak House
+Brave New World
+Crime and Punishment
+David Copperfield
+Don Quixote
+Dracula
+Emma
+Frankenstein
+Great Expectations
+Heart of Darkness
+Jane Eyre
+Les Miserables
+Little Women
+Lord of the Flies
+Madame Bovary
+Middlemarch
+Moby-Dick
+Nineteen Eighty-Four
+Northanger Abbey
+Oliver Twist
+Persuasion
+Pride and Prejudice
+Robinson Crusoe
+Sense and Sensibility
+The Great Gatsby
+The Count of Monte Cristo
+The Grapes of Wrath
+The Scarlet Letter
+To Kill a Mockingbird
+Treasure Island
+Ulysses
+Vanity Fair
+War and Peace
+Wuthering Heights
+
+topic Classic Short Stories
+A Christmas Carol
+A Scandal in Bohemia
+An Occurrence at Owl Creek Bridge
+Bartleby, the Scrivener
+Desiree's Baby
+Rip Van Winkle
+The Cask of Amontillado
+The Gift of the Magi
+The Lady, or the Tiger?
+The Legend of Sleepy Hollow
+The Lottery
+The Monkey's Paw
+The Most Dangerous Game
+The Necklace
+The Open Window
+The Ransom of Red Chief
+The Story of an Hour
+The Tell-Tale Heart
+The Yellow Wallpaper
+The Fall of the House of Usher
+The Celebrated Jumping Frog of Calaveras County
+The Overcoat
+The Lady with the Dog
+The Happy Prince
+The Signal-Man
+The Pit and the Pendulum
+Young Goodman Brown
+The Masque of the Red Death
+The Last Leaf
+The Speckled Band
+To Build a Fire
+The Garden Party
+Araby
+The Dead
+
+topic Great Writers
+Agatha Christie
+Anton Chekhov
+Charles Dickens
+Charlotte Bronte
+Edgar Allan Poe
+Emily Dickinson
+Ernest Hemingway
+F. Scott Fitzgerald
+Franz Kafka
+George Eliot
+George Orwell
+Guy de Maupassant
+Herman Melville
+Homer
+Jane Austen
+James Joyce
+John Steinbeck
+Leo Tolstoy
+Mark Twain
+Mary Shelley
+Nathaniel Hawthorne
+O. Henry
+Oscar Wilde
+Rudyard Kipling
+Thomas Hardy
+Virginia Woolf
+Walt Whitman
+William Faulkner
+William Shakespeare
+
+topic Lord Of The Rings
+Aragorn
+Arwen
+Balrog
+Bilbo Baggins
+Boromir
+Elrond
+Ents
+Eowyn
+Frodo Baggins
+Galadriel
+Gandalf
+Gimli
+Gollum
+Gondor
+Isengard
+Legolas
+Lothlorien
+Merry
+Middle-earth
+Minas Tirith
+Mordor
+Mount Doom
+Nazgul
+Orcs
+Pippin
+Rivendell
+Rohan
+Samwise Gamgee
+Saruman
+Sauron
+Shire
+Shelob
+Treebeard
+Theoden
+Wormtongue
+
+topic Twilight Series
+Alice Cullen
+Bella Swan
+Breaking Dawn
+Carlisle Cullen
+Charlie Swan
+Eclipse
+Edward Cullen
+Emmett Cullen
+Esme Cullen
+Forks
+Jacob Black
+James
+Jasper Hale
+La Push
+Laurent
+New Moon
+Quileute
+Renesmee
+Rosalie Hale
+Seth Clearwater
+Twilight
+Victoria
+Volturi
+Werewolf
+Vampire
+
+section Music
+
+topic Beatles Songs
+Across the Universe
+All You Need Is Love
+And I Love Her
+A Hard Day's Night
+Blackbird
+Can't Buy Me Love
+Come Together
+Day Tripper
+Eleanor Rigby
+Get Back
+Help!
+Here Comes the Sun
+Hey Jude
+I Want to Hold Your Hand
+In My Life
+Let It Be
+Love Me Do
+Lucy in the Sky with Diamonds
+Norwegian Wood
+Nowhere Man
+Penny Lane
+Please Please Me
+Revolution
+She Loves You
+Something
+Strawberry Fields Forever
+Taxman
+The Long and Winding Road
+Ticket to Ride
+Twist and Shout
+We Can Work It Out
+While My Guitar Gently Weeps
+Yellow Submarine
+Yesterday
+
+topic Classical Composers
+Bach
+Bartok
+Beethoven
+Berlioz
+Bizet
+Brahms
+Bruckner
+Chopin
+Debussy
+Dvorak
+Elgar
+Faure
+Grieg
+Handel
+Haydn
+Holst
+Liszt
+Mahler
+Mendelssohn
+Monteverdi
+Mozart
+Mussorgsky
+Puccini
+Purcell
+Rachmaninov
+Ravel
+Rossini
+Schubert
+Schumann
+Shostakovich
+Sibelius
+Strauss
+Stravinsky
+Tchaikovsky
+Verdi
+Vivaldi
+Wagner
+
+topic Musical Instruments
+Accordion
+Bagpipes
+Banjo
+Bassoon
+Bugle
+Castanets
+Cello
+Clarinet
+Cymbals
+Double Bass
+Drum
+Flute
+French Horn
+Glockenspiel
+Guitar
+Harmonica
+Harp
+Harpsichord
+Mandolin
+Oboe
+Organ
+Piano
+Piccolo
+Recorder
+Saxophone
+Sitar
+Tambourine
+Triangle
+Trombone
+Trumpet
+Tuba
+Ukulele
+Viola
+Violin
+Xylophone
+
+section Science
+
+topic Space
+Andromeda
+Asteroid
+Astronaut
+Black Hole
+Comet
+Constellation
+Cosmonaut
+Eclipse
+Galaxy
+Gravity
+Jupiter
+Light Year
+Mars
+Mercury
+Meteorite
+Milky Way
+Moon
+Nebula
+Neptune
+Orbit
+Planet
+Pluto
+Pulsar
+Quasar
+Rocket
+Satellite
+Saturn
+Shooting Star
+Solar System
+Space Station
+Supernova
+Telescope
+Uranus
+Venus
+
+section Sport
+
+topic American Football Teams
+Arizona Cardinals
+Atlanta Falcons
+Baltimore Ravens
+Buffalo Bills
+Carolina Panthers
+Chicago Bears
+Cincinnati Bengals
+Cleveland Browns
+Dallas Cowboys
+Denver Broncos
+Detroit Lions
+Green Bay Packers
+Houston Texans
+Indianapolis Colts
+Jacksonville Jaguars
+Kansas City Chiefs
+Las Vegas Raiders
+Los Angeles Chargers
+Los Angeles Rams
+Miami Dolphins
+Minnesota Vikings
+New England Patriots
+New Orleans Saints
+New York Giants
+New York Jets
+Philadelphia Eagles
+Pittsburgh Steelers
+San Francisco Forty-Niners
+Seattle Seahawks
+Tampa Bay Buccaneers
+Tennessee Titans
+
+topic Sports
+Archery
+Athletics
+Badminton
+Baseball
+Basketball
+Bowling
+Boxing
+Canoeing
+Cricket
+Croquet
+Curling
+Cycling
+Diving
+Fencing
+Football
+Golf
+Gymnastics
+Hockey
+Judo
+Lacrosse
+Netball
+Rowing
+Rugby
+Sailing
+Skateboarding
+Skiing
+Snooker
+Squash
+Surfing
+Swimming
+Table Tennis
+Tennis
+Volleyball
+Water Polo
+Weightlifting
+Wrestling
+
+section TV
+
+topic Buffy The Vampire Slayer
+Angel
+Anya
+Buffy Summers
+Cordelia Chase
+Dawn Summers
+Drusilla
+Faith
+Giles
+Glory
+Hellmouth
+Jenny Calendar
+Joyce Summers
+Kendra
+Mayor Wilkins
+Oz
+Principal Snyder
+Riley Finn
+Sunnydale
+Spike
+Tara
+The Bronze
+The Master
+The Scooby Gang
+Watcher
+Willow Rosenberg
+Xander Harris
+
+topic The Simpsons
+Apu
+Barney Gumble
+Bart Simpson
+Chief Wiggum
+Comic Book Guy
+Edna Krabappel
+Grampa Simpson
+Groundskeeper Willie
+Homer Simpson
+Itchy and Scratchy
+Krusty the Clown
+Kwik-E-Mart
+Lisa Simpson
+Maggie Simpson
+Marge Simpson
+Martin Prince
+Milhouse
+Moe's Tavern
+Mr. Burns
+Ned Flanders
+Nelson Muntz
+Otto
+Patty and Selma
+Principal Skinner
+Ralph Wiggum
+Sideshow Bob
+Smithers
+Springfield
+Troy McClure
+
+section Words From Short Stories
+
+topic The Most Dangerous Game
+Sanger Rainsford
+Whitney
+General Zaroff
+Ivan
+Ship-Trap Island
+Caribbean
+Cossack
+Jaguar
+Yacht
+Rio
+Hunter
+Huntsman
+Chateau
+Revolver
+Death Swamp
+Malay Man-Catcher
+Burmese Tiger Pit
+Uganda Knife
+Hounds
+Quicksand
+Stalking
+Cape Buffalo
+Trophy Room
+Outdoor Chess
+Hunting Knife
+Champagne
+Crimea
+Cossack Cavalry
+Gargantuan
+Nerve
+Dense Jungle
+Mist
+Dawn
+Lair
+Lighthouse
+
+topic The Necklace, Desiree's Baby, The Cask Of Amontillado
+Mathilde Loisel
+Madame Forestier
+Monsieur Loisel
+Diamond Necklace
+Ministry of Education
+Invitation
+Ball Gown
+Paste
+Thirty-Six Thousand Francs
+Palais Royal
+Desiree
+Armand Aubigny
+Madame Valmonde
+L'Abri
+La Blanche
+Zandrine
+Quadroon
+Layette
+Bonfire
+Corbeille
+Montresor
+Fortunato
+Luchesi
+Amontillado
+Carnival
+Catacombs
+Nitre
+Trowel
+Medoc
+De Grave
+Masons
+Motley
+Pipe of Wine
+Nemo Me Impune Lacessit
+In Pace Requiescat
+Vaults
+Torches

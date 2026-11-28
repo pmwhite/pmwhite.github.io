@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff6600">
+<title>Storyman</title>
+<style>
+  /* The look is the original's: an orange board, white squares, keys a
+     lighter orange, and the title in Amatic SC (amatic-sc-OFL.txt). */
+  @font-face { font-family: "Amatic SC"; font-weight: 700; src: url("amatic-sc-bold.ttf") format("truetype"); font-display: block; }
+  :root { --orange: #ff6600; --key: #ff9900; --ink: #000; --top: clamp(120px, 26vh, 175px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent; display: grid; place-items: center; }
+  #stage { position: relative; overflow: hidden; background: var(--orange); width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  @media (min-width: 700px) and (min-height: 520px) {
+    #stage { width: min(94vw, 900px); height: min(92vh, 640px); border-radius: 18px; }
+  }
+  #credit { position: absolute; right: 18px; bottom: 6px; font-size: 11px; color: #fff; opacity: 0.75; }
+  #credit a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .corner { position: absolute; left: max(18px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); font-size: 17px; letter-spacing: 0.04em; z-index: 3; padding: 6px 8px; margin: -6px -8px; }
+  .title { font-family: "Amatic SC", "Arial Narrow", sans-serif; font-weight: 700; line-height: 0.9; letter-spacing: 0.02em; margin: 0; }
+  .title .man { color: var(--key); }
+  .big-button { font-family: "Amatic SC", "Arial Narrow", sans-serif; font-weight: 700; font-size: clamp(38px, 7vh, 56px); letter-spacing: 0.04em; padding: 4px 18px; }
+  .big-button:hover { color: var(--key); }
+  [hidden] { display: none !important; }
+
+  /* Topics */
+  #topics { flex: 1; overflow-y: auto; padding: 8px 4px 24px; }
+  #topics .title { font-size: clamp(56px, min(12vh, 19vw), 96px); text-align: center; margin-top: 4px; }
+  #topics p.lead { text-align: center; margin: 6px 0 22px; font-size: 16px; }
+  #topic-list { columns: 2 220px; column-gap: 28px; max-width: 760px; margin: 0 auto; }
+  .section { break-inside: avoid; margin: 0 0 16px; }
+  .section h2 { font-family: "Amatic SC", "Arial Narrow", sans-serif; font-weight: 700; font-size: 32px; color: var(--key); margin: 0 0 2px; letter-spacing: 0.03em; }
+  .section button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; font-size: 16px; padding: 5px 0; line-height: 1.25; }
+  .section button:hover .topic-name { text-decoration: underline; }
+  .section .topic-best { opacity: 0.8; font-size: 14px; }
+
+  /* A topic's page */
+  #ready { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0 18px; text-align: center; overflow-y: auto; }
+  #ready .title { font-size: clamp(56px, min(13vh, 19vw), 100px); }
+  @media (max-width: 559px) { #ready { padding-top: 34px; } }
+  #ready-topic { font-size: 20px; margin-top: 4px; }
+  #ready .scores { display: flex; gap: 10px 36px; flex-wrap: wrap; justify-content: center; font-size: 18px; letter-spacing: 0.02em; margin: 16px 0 6px; }
+  #ready .rules { max-width: 560px; font-size: 16px; line-height: 1.45; letter-spacing: 0.02em; margin: 6px 12px; text-align: left; }
+
+  /* A game */
+  #playing { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #top { position: relative; flex: 0 0 auto; height: var(--top); }
+  #clock { position: absolute; right: calc(var(--top) * 0.5625); top: 0; text-align: right; z-index: 3; }
+  #time { color: var(--ink); font-size: clamp(48px, min(13vh, 17vw), 96px); line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  #score { font-weight: 700; font-size: clamp(18px, 4vh, 28px); letter-spacing: 0.08em; margin-top: 2px; }
+  #board { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: var(--row-gap) var(--word-gap); padding: 8px 0; min-height: 0; }
+  .word { display: flex; gap: var(--gap); }
+  .square { width: var(--size); height: var(--size); display: grid; place-items: center; background: #fff; color: var(--ink); font-size: calc(var(--size) * 0.72); line-height: 1; }
+  .square.missed { color: var(--orange); }
+  .square.mark { background: none; width: auto; min-width: calc(var(--size) * 0.35); }
+  #keys { flex: 0 0 auto; display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; max-width: 640px; width: 100%; margin: 0 auto 10px; }
+  #keys.three-rows { grid-template-columns: repeat(9, 1fr); gap: 5px; }
+  #keys.three-rows .key { aspect-ratio: 4 / 5; }
+  .key { background: var(--key); aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(18px, 3.2vh, 26px); line-height: 1; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .key.used { background: none; opacity: 0.55; cursor: default; }
+
+  /* Storyman */
+  #man { position: absolute; top: 0; height: var(--top); pointer-events: none; z-index: 2; will-change: transform; }
+  #man svg { height: 100%; width: auto; display: block; overflow: visible; }
+
+  #overlay { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  #message { max-width: 440px; padding: 12px 22px; border-radius: 10px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 15px; pointer-events: auto; }
+  #message a { color: #ffd199; }
+  #overlay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <section id="topics" hidden>
+    <h1 class="title">Story<span class="man">man</span></h1>
+    <p class="lead">Click on a topic to play Storyman with words from that topic:</p>
+    <div id="topic-list"></div>
+  </section>
+
+  <section id="ready" hidden>
+    <button class="corner" type="button" id="quit">QUIT</button>
+    <div>
+      <h1 class="title">Story<span class="man">man</span></h1>
+      <div id="ready-topic"></div>
+    </div>
+    <div>
+      <div class="scores"><span id="best"></span><span id="last"></span></div>
+      <p class="rules">Storyman has hidden words behind minimalist white squares. Reveal the words by guessing letters &ndash; Storyman will allow you six wrong guesses before he strolls off and takes 5 points off your score. You have 3 minutes to get as many points as possible with 10 points for a correct word or title but &minus;1 for every wrong letter.</p>
+    </div>
+    <button class="big-button" type="button" id="play">PLAY GAME</button>
+  </section>
+
+  <section id="playing" hidden>
+    <button class="corner" type="button" id="exit">EXIT</button>
+    <div id="top">
+      <div id="clock"><div id="time">3:00</div><div id="score">SCORE: 0</div></div>
+    </div>
+    <div id="board" aria-live="polite"></div>
+    <div id="keys" role="group" aria-label="Letters"></div>
+  </section>
+
+  <div id="man" aria-hidden="true"></div>
+  <div id="credit">after Storyman by <a href="https://www.eastoftheweb.com/" target="_blank" rel="noopener">East of the Web</a></div>
+</main>
+<div id="overlay"><div id="message">Loading&hellip;</div></div>
+<script type="module" src="storyman.js?v=202611272326"></script>
+</body>
+</html>
