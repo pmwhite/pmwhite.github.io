@@ -30,8 +30,13 @@ async function main() {
   const params = new URLSearchParams(location.search);
   // (The game as it is with this script: fetched by the same ?v= as the
   // script was, if any.)
-  const module = await WebAssembly.compileStreaming(fetch(`discgolf.wasm${new URL(import.meta.url).search}`));
-  const fs = new MemFS({});
+  const version = new URL(import.meta.url).search;
+  // (The real courses, as programs/discgolf/courses.txt: see real.l8.)
+  const [module, courses] = await Promise.all([
+    WebAssembly.compileStreaming(fetch(`discgolf.wasm${version}`)),
+    fetch(`courses.txt${version}`).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+  ]);
+  const fs = new MemFS({ "/programs/discgolf/courses.txt": courses });
   const decoder = new TextDecoder();
   let written = "";
   fs.onOutput = (_fd, data) => {
