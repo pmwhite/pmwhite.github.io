@@ -9,13 +9,13 @@
 //
 // Storyman himself is drawn here: a figure that walks left a stretch for
 // each wrong guess and, on the sixth, off the board.
-import { instantiate, runResumable, pausing } from "./l8-runtime.js?v=202611272326";
-import { showAppRecovery } from "./app-recovery.js?v=202611272326";
-import { createFigure } from "./figure.js?v=202611272326";
+import { instantiate, runResumable, pausing } from "./l8-runtime.js?v=202611272342";
+import { showAppRecovery } from "./app-recovery.js?v=202611272342";
+import { createFigure } from "./figure.js?v=202611272342";
 
 const STORE = "storyman:best";
-const WASM = "storyman.wasm?v=202611272326";
-const TOPICS = "words.txt?v=202611272326";
+const WASM = "storyman.wasm?v=202611272342";
+const TOPICS = "words.txt?v=202611272342";
 const WRONG_GUESSES_ALLOWED = 6;
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 // How often the clock is sent during a game.
@@ -53,7 +53,7 @@ function el(tag, attrs = {}, ...children) {
 }
 
 function parseView(text) {
-  const v = { screen: "", broken: null, problem: null, sections: [], name: "", best: 0, last: null, time: 0, score: 0, walked: 0, word: "", keys: "", showing: false };
+  const v = { screen: "", broken: null, problem: null, sections: [], name: "", best: 0, last: null, time: 0, score: 0, walked: 0, word: "", keys: "" };
   for (const line of text.split("\n")) {
     const space = line.indexOf(" ");
     const word = space < 0 ? line : line.slice(0, space);
@@ -74,7 +74,6 @@ function parseView(text) {
     else if (word === "walked") v.walked = Number(rest);
     else if (word === "word") v.word = rest;
     else if (word === "keys") v.keys = rest;
-    else if (word === "showing") v.showing = true;
   }
   return v;
 }
@@ -186,17 +185,23 @@ function layoutKeys() {
   $("keys").classList.toggle("three-rows", $("stage").clientWidth < 560);
 }
 
+// Letters can be guessed until he strolls off, even while a word is shown
+// as the time runs out (as in the original: see programs/storyman).
+function canGuess() {
+  return view?.screen === "playing" && view.walked < WRONG_GUESSES_ALLOWED;
+}
+
 function renderKeys() {
   const keys = $("keys").children;
   for (let i = 0; i < keys.length; i++) {
     const tried = view.keys[i] !== ".";
     keys[i].classList.toggle("used", tried);
-    keys[i].disabled = tried || view.showing;
+    keys[i].disabled = tried || !canGuess();
   }
 }
 
 function guess(letter) {
-  if (view?.screen === "playing" && !view.showing) send(`guess ${letter} ${now()}`);
+  if (canGuess()) send(`guess ${letter} ${now()}`);
 }
 
 function randomSeed() {
