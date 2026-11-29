@@ -1059,9 +1059,11 @@ Tennessee Titans
 topic Sports
 Archery
 Athletics
-Badminton
+Badmington
 Baseball
 Basketball
+Beach Volleyball
+Bobsledding
 Bowling
 Boxing
 Canoeing
@@ -1077,6 +1079,7 @@ Gymnastics
 Hockey
 Judo
 Lacrosse
+Luge
 Netball
 Rowing
 Rugby
@@ -1084,6 +1087,7 @@ Sailing
 Skateboarding
 Skiing
 Snooker
+Soccer
 Squash
 Surfing
 Swimming

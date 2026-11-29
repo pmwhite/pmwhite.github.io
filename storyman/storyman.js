@@ -3,19 +3,20 @@
 // clock and the drawing. It sends the game commands, one a line (`choose`,
 // `play`, `guess`, `leave`, `clock`, `topics`), and draws what the game
 // says to show after each batch (its lines are described in
-// programs/storyman/README.md). The game also says the best scores as
-// lines to send again; the page keeps those in localStorage and sends
-// them when it opens.
+// programs/storyman/README.md). The game also says the best scores and the
+// words used as lines to send again; the page keeps those in localStorage
+// and sends them when it opens.
 //
 // Storyman himself is drawn here: a figure that walks left a stretch for
 // each wrong guess and, on the sixth, off the board.
-import { instantiate, runResumable, pausing } from "./l8-runtime.js?v=202611272342";
-import { showAppRecovery } from "./app-recovery.js?v=202611272342";
-import { createFigure } from "./figure.js?v=202611272342";
+import { instantiate, runResumable, pausing } from "./l8-runtime.js?v=202611282215";
+import { showAppRecovery } from "./app-recovery.js?v=202611282215";
+import { createFigure } from "./figure.js?v=202611282215";
 
+// (Named when it kept only the best scores.)
 const STORE = "storyman:best";
-const WASM = "storyman.wasm?v=202611272342";
-const TOPICS = "words.txt?v=202611272342";
+const WASM = "storyman.wasm?v=202611282215";
+const TOPICS = "words.txt?v=202611282215";
 const WRONG_GUESSES_ALLOWED = 6;
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 // How often the clock is sent during a game.
@@ -30,6 +31,8 @@ let wakeUp = null;
 let view = null;
 let shownScreen = null;
 let topicsBytes = null;
+// The lines last kept in localStorage.
+let kept = null;
 
 const now = () => Math.round(performance.now());
 
@@ -239,7 +242,11 @@ addEventListener("resize", () => {
 // ---- Storyman ----
 // A whole stride (two steps) is this many heights of him.
 const STRIDE_HEIGHTS = 0.8;
-// He walks this many heights a second.
+// He walks a stretch in this long, as the game reckons (its STRETCH_MS),
+// so that he has gone when it shows the word.
+const STRETCH_SECONDS = 1;
+// He finishes a step, once he is where he is going, at this many heights a
+// second.
 const WALK_HEIGHTS_PER_SECOND = 0.75;
 // Where in a stride he stands still: feet apart (this or half a stride on).
 const REST_PHASE = 0.25;
@@ -249,6 +256,8 @@ const man = {
   figure: null,
   x: 0,
   target: 0,
+  // How far a stretch is, in pixels.
+  stretch: 0,
   phase: 0,
   // How much he is walking, 0 (standing) to 1: eases in and out.
   stride: 0,
@@ -287,6 +296,7 @@ function placeMan() {
   man.screen = screen;
   man.walked = walked;
   man.target = target;
+  man.stretch = Math.abs(manSpot(1) - manSpot(0));
   if (!man.lastFrame) requestAnimationFrame(stepMan);
 }
 
@@ -298,7 +308,7 @@ function stepMan(time) {
   const walking = Math.abs(distance) > 0.5;
   man.stride = Math.max(0, Math.min(1, man.stride + (walking ? 4 : -4) * seconds));
   if (walking) {
-    const speed = WALK_HEIGHTS_PER_SECOND * height * (0.35 + 0.65 * man.stride);
+    const speed = man.stretch / STRETCH_SECONDS * (0.35 + 0.65 * man.stride);
     const move = Math.sign(distance) * Math.min(Math.abs(distance), speed * seconds);
     man.x += move;
     man.facing = Math.sign(distance) || man.facing;
@@ -350,12 +360,15 @@ const imports = {
   },
   sm_keep(text, count) {
     const p = Number(text);
+    const lines = dec.decode(this.bytes().slice(p, p + Number(count)));
+    if (lines === kept) return 0n;
     try {
-      localStorage.setItem(STORE, dec.decode(this.bytes().slice(p, p + Number(count))));
+      localStorage.setItem(STORE, lines);
+      kept = lines;
     } catch (e) {
-      // (Storage can be full or refused; the scores are then kept only
-      // until the page closes.)
-      console.warn("storyman: the best scores could not be kept", e);
+      // (Storage can be full or refused; the scores and words used are then
+      // kept only until the page closes.)
+      console.warn("storyman: the best scores and words used could not be kept", e);
     }
     return 0n;
   },
@@ -397,6 +410,7 @@ try {
   let saved = null;
   try {
     saved = localStorage.getItem(STORE);
+    kept = saved;
   } catch {}
   send(...(saved ? saved.split("\n").filter((line) => line) : []), "topics");
   runResumable(instance, () => new Promise((resolve) => {
