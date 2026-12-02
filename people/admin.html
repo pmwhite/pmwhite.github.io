@@ -75,6 +75,7 @@ const skateApi = local("api") || (onPublic ? "/skate/api" : `${SITE}skate/api`);
 const GAMES = [
   { key: "skate", title: "Sketchy Landing", public: "skate/", here: "../skate/", says: "I made a skateboarding game called Sketchy Landing and set you up on it." },
   { key: "blocks", title: "Block game", public: "block-game-adventure/", here: "../game/", says: "I made a block puzzle game and set you up on it, so your progress is kept." },
+  { key: "ladderman", title: "Ladder Man", public: "ladderman/", here: "../ladderman/", says: "I made a copy of Ladder Man, the old DOS puzzle game, and set you up on it, so the floors you solve are kept." },
 ];
 let game = GAMES.find((g) => g.key === localStorage.getItem("people.admin.game")) ?? GAMES[0];
 
