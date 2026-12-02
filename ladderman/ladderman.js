@@ -10,19 +10,20 @@
 //
 // Everything is drawn on one canvas the size of the original's EGA screen,
 // 640 by 350, shown at 4:3 as a monitor of the time showed it.
-import { instantiate, runResumable, pausing } from "./l8-runtime.js?v=202612021108";
-import { showAppRecovery } from "./app-recovery.js?v=202612021108";
-import * as online from "./online.js?v=202612021108";
-import { EGA, SQUARE_WIDTH, SQUARE_HEIGHT, drawSquare, drawMan, drawWall, drawBall, drawDiamond, drawFire, drawLadder, drawHolder, drawGondola, drawHydrant, drawPowerBlock, drawFireBlock, drawWater } from "./art.js?v=202612021108";
+import { instantiate, runResumable, pausing } from "./l8-runtime.js?v=202612021111";
+import { showAppRecovery } from "./app-recovery.js?v=202612021111";
+import * as online from "./online.js?v=202612021111";
+import { EGA, SQUARE_WIDTH, SQUARE_HEIGHT, drawSquare, drawMan, drawWall, drawBall, drawDiamond, drawFire, drawLadder, drawHolder, drawGondola, drawHydrant, drawPowerBlock, drawFireBlock, drawWater } from "./art.js?v=202612021111";
 
 // Where this device keeps the records: those of someone who plays by
 // their link under their secret, others' (played without one) on their
-// own. The first to play by a link here takes those over, once.
+// own. The first to play by a link here takes those over, once (once the
+// Worker has had them).
 const playing = online.player();
 const UNLINKED_STORE = "ladderman:records";
 const STORE = playing ? `${UNLINKED_STORE}@${playing.secret}` : UNLINKED_STORE;
 const ADOPTED = "ladderman:adopted";
-const WASM = "ladderman.wasm?v=202612021108";
+const WASM = "ladderman.wasm?v=202612021111";
 const ROWS = 15;
 const COLUMNS = 22;
 const LAST_ROOM = 30;
@@ -743,6 +744,11 @@ async function sync() {
   const asked = await online.exchange(sent);
   onlineStatus = asked.status;
   if (asked.status !== online.Reached) return;
+  try {
+    localStorage.setItem(ADOPTED, "1");
+  } catch {
+    // (Storage refused: there is nothing kept to take over.)
+  }
   const { records: merged, solved } = asked.answer;
   synced = merged;
   solvedBy.clear();
@@ -789,10 +795,7 @@ try {
   let unlinked = null;
   try {
     saved = localStorage.getItem(STORE);
-    if (playing && !localStorage.getItem(ADOPTED)) {
-      unlinked = localStorage.getItem(UNLINKED_STORE);
-      localStorage.setItem(ADOPTED, "1");
-    }
+    if (playing && !localStorage.getItem(ADOPTED)) unlinked = localStorage.getItem(UNLINKED_STORE);
   } catch {
     // (Storage refused: nothing was kept on this device.)
   }
