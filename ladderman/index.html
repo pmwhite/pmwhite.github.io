@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Ladder Man</title>
+<style>
+  /* The screen is the original's, 640 by 350 EGA pixels shown at 4:3, as
+     large as fits. On a phone, buttons for the keys go beside it held
+     sideways, and under it held upright. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #aaa; font-family: "Courier New", Courier, monospace; }
+  body { display: grid; grid-template-areas: "screen"; place-content: center; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  #screen { grid-area: screen; display: block; width: min(100vw, calc(100dvh * 4 / 3)); aspect-ratio: 4 / 3; image-rendering: pixelated; }
+  #move, #act { display: none; gap: 8px; align-content: center; justify-content: center; }
+  #move { grid-area: move; grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 52px); grid-template-areas: ". up ." "left . right" ". down ."; }
+  #act { grid-area: act; grid-template-columns: repeat(2, 84px); grid-template-rows: 56px 44px 44px 44px; }
+  #act [data-key="ladder"] { grid-column: span 2; }
+  button { font: bold 18px "Courier New", Courier, monospace; color: #000; background: #aaa; border: 0; border-bottom: 4px solid #555; border-right: 4px solid #555; padding: 0; touch-action: none; }
+  button:active { background: #fff; }
+  button.small { font-size: 13px; color: #00a; }
+  @media (pointer: coarse) {
+    body { grid-template-areas: "screen screen" "move act"; grid-template-columns: 1fr 1fr; align-content: start; row-gap: 14px; padding-bottom: env(safe-area-inset-bottom); }
+    #screen { width: 100vw; }
+    #move, #act { display: grid; }
+  }
+  @media (pointer: coarse) and (orientation: landscape) {
+    body { grid-template-areas: "move screen act"; grid-template-columns: 1fr auto 1fr; align-content: center; column-gap: 8px; }
+    #screen { width: min(calc(100dvh * 4 / 3), calc(100vw - 2 * 200px)); }
+  }
+  #overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="screen" width="640" height="350" aria-label="Ladder Man"></canvas>
+<div id="move">
+  <button data-key="up" style="grid-area: up" aria-label="Up">&uarr;</button>
+  <button data-key="left" style="grid-area: left" aria-label="Left">&larr;</button>
+  <button data-key="right" style="grid-area: right" aria-label="Right">&rarr;</button>
+  <button data-key="down" style="grid-area: down" aria-label="Down">&darr;</button>
+</div>
+<div id="act">
+  <button data-key="ladder">LADDER</button>
+  <button data-key="undo" class="small">UNDO</button>
+  <button data-key="restart" class="small">GIVE UP</button>
+  <button data-key="help" class="small">KEYS</button>
+  <button data-key="menu" class="small">ROOMS</button>
+  <button data-key="solvers" class="small" style="grid-column: span 2">WHO SOLVED IT</button>
+</div>
+<div id="overlay" hidden></div>
+<script type="module" src="ladderman.js?v=202612021108"></script>
+</body>
+</html>
