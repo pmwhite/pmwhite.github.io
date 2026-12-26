@@ -78,7 +78,10 @@ $games = [
   , "id" => "missiles" ],
 
   [ "title" => "Block game."
-  , "id" => "block-game" ]
+  , "id" => "block-game" ],
+
+  [ "title" => "Cadenza."
+  , "id" => "cadenza/index" ]
 
 ];
 
